@@ -1,0 +1,64 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>SupportSnippet Prototype — Placeholders</title>
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <header class="topbar">
+    <div class="brand">
+      <div class="logo">SS</div>
+      <div>
+        <div class="title">SupportSnippet Prototype</div>
+        <div class="subtitle">Placeholder prompting & validation</div>
+      </div>
+    </div>
+    <div class="actions">
+      <button id="btnDetect" class="btn">Detect placeholders</button>
+      <button id="btnGenerate" class="btn primary">Generate response</button>
+      <button id="btnCopy" class="btn">Copy to clipboard</button>
+    </div>
+  </header>
+
+  <main class="grid">
+    <section class="card">
+      <h2>Macro template</h2>
+      <p class="hint">Use <code>{{placeholderKey}}</code> to mark required user inputs.</p>
+      <label class="label" for="template">Template body</label>
+      <textarea id="template" rows="10"></textarea>
+
+      <div class="row">
+        <div class="col">
+          <label class="label" for="category">Category (demo)</label>
+          <input id="category" type="text" value="Billing" />
+        </div>
+        <div class="col">
+          <label class="label" for="tags">Tags (comma-separated, demo)</label>
+          <input id="tags" type="text" value="refund, escalation" />
+        </div>
+      </div>
+
+      <div id="templateErrors" class="errors" aria-live="polite"></div>
+    </section>
+
+    <section class="card">
+      <h2>Placeholder prompts</h2>
+      <p class="hint">Detected placeholders appear here. Mark any as optional if appropriate.</p>
+
+      <div id="placeholders" class="phList"></div>
+
+      <h2 class="mt">Preview</h2>
+      <div id="preview" class="preview" aria-live="polite"></div>
+      <div id="generateErrors" class="errors" aria-live="polite"></div>
+    </section>
+  </main>
+
+  <footer class="footer">
+    <span>Prototype only — insertion is simulated via clipboard copy.</span>
+  </footer>
+
+  <script type="module" src="app.js"></script>
+</body>
+</html>
